@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Core Value - Leaderboard</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bca-blue: #0b4fa1;
+      --bca-blue-2: #2b6fb5;
+      --bg-gradient: radial-gradient(circle at 20% 20%, #0d66c2 0%, #0b4fa1 25%, #061a3a 80%);
+    }
+
+    body {
+      background: var(--bg-gradient);
+      font-family: 'Poppins', sans-serif;
+      color: #e9f2ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header h1 {
+      background: linear-gradient(90deg, #66b3ff 0%, #b3d9ff 40%, #ffffff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 2.8rem;
+    }
+
+    header p {
+      color: #a9c4e2;
+      font-weight: 400;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+      font-size: 1.1rem;
+    }
+
+    #boards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem; /* spacing between cards */
+    }
+
+    #boards > .col-md-6,
+    #boards > .col-lg-5 {
+      display: flex;
+    }
+
+    .card {
+      flex: 1; /* make all cards equal height within a row */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 30px rgba(11, 79, 161, 0.1);
+      border-radius: 1.2rem;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-body {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .card-title {
+      color: var(--bca-blue);
+      font-weight: 700;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .list-group-item {
+      background: rgba(255, 255, 255, 0.7);
+      border: none;
+      border-radius: 0.7rem !important;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+      color: #0b4fa1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.4rem;
+      font-size: 1.2rem;
+    }
+
+    .badge {
+      background: linear-gradient(90deg, var(--bca-blue), var(--bca-blue-2));
+      box-shadow: 0 4px 12px rgba(11, 79, 161, 0.3);
+      font-weight: 700;
+      border-radius: 1rem;
+      font-size: 1.3rem;
+      padding: 0.7rem 1.3rem;
+      min-width: 3.5rem;
+      text-align: center;
+    }
+
+    .winner-display {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 1rem;
+      padding: 2rem 1rem;
+      box-shadow: 0 6px 20px rgba(11, 79, 161, 0.15);
+      margin-top: 1rem;
+      width: 100%;
+      text-align: center;
+      min-height: 150px; /* ensures stable card height */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .winner-display:hover {
+      transform: scale(1.03);
+    }
+
+    .winner-name {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--bca-blue);
+      margin-bottom: 0.8rem;
+      word-wrap: break-word; /* handles long names */
+      max-width: 90%;
+    }
+
+    .winner-badge {
+      background: linear-gradient(90deg, var(--bca-blue), var(--bca-blue-2));
+      color: #fff;
+      display: inline-block;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 0.8rem 1.6rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 6px 15px rgba(11, 79, 161, 0.3);
+    }
+
+    @media (min-width: 1200px) {
+      .winner-name {
+        font-size: 2.6rem;
+      }
+      .winner-badge {
+        font-size: 1.6rem;
+        padding: 1rem 2rem;
+      }
+      .winner-display {
+        min-height: 200px;
+      }
+    }
+
+    .btn-outline-primary {
+      color: #fff;
+      border-color: #fff;
+      background: transparent;
+      border-radius: 0.6rem;
+      font-weight: 600;
+      padding: 0.7rem 1.6rem;
+      transition: all 0.2s ease-in-out;
+      font-size: 1.1rem;
+    }
+
+    .btn-outline-primary:hover {
+      background: #fff;
+      color: var(--bca-blue);
+    }
+
+    footer {
+      text-align: center;
+      color: #a9c4e2;
+      font-size: 0.95rem;
+      padding: 1.5rem 0;
+    }
+
+    @media (min-width: 992px) {
+      .card-body {
+        padding: 2.5rem;
+      }
+      .list-group-item {
+        font-size: 1.3rem;
+      }
+      .badge {
+        font-size: 1.5rem;
+        padding: 0.8rem 1.6rem;
+        min-width: 4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container py-5">
+    <header class="text-center mb-4">
+      <h1 class="fw-bold">Leaderboard</h1>
+      <p>Hasil voting untuk setiap value.</p>
+    </header>
+
+    <div id="boards" class="row g-4 justify-content-center"></div>
+
+    <div class="mt-5 text-center">
+      <a href="/" class="btn btn-outline-primary">Kembali Voting</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Cipta Insan Aktif — All rights reserved.
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+  const BASE_URL = 'https://app-peserta.hadiahkugratis.com/core-value';
+  const valueLabels = {
+    teamwork: 'T - Teamwork',
+    responsible: 'R - Responsible',
+    uncompromised_integrity: 'U - Uncompromised Integrity',
+    service_excellence: 'S - Service Excellence',
+    trustworthy: 'T - Trustworthy',
+  };
+
+  async function fetchLeaderboard() {
+    try {
+      const response = await axios.get(`${BASE_URL}/votes/leaderboard`);
+      if (!response?.data || typeof response.data !== 'object') {
+        console.warn('Unexpected response structure:', response);
+        return {};
+      }
+      return response.data;
+    } catch (error) {
+      console.error('Failed to fetch leaderboard data:', error);
+      showErrorMessage('Gagal memuat data leaderboard. Silakan coba lagi.');
+      return null;
+    }
+  }
+
+  function showErrorMessage(message) {
+    const container = document.getElementById('boards');
+    container.innerHTML = `
+      <div class="col-12 text-center text-danger fw-semibold mt-4">
+        ${message}
+      </div>
+    `;
+  }
+
+  function createLeaderboardCard(valueKey, entries) {
+    const col = document.createElement('div');
+    col.className = 'col-md-6 col-lg-5 d-flex';;
+
+    const card = document.createElement('div');
+    card.className = 'card text-center flex-fill'; // Centered layout for big screen clarity
+
+    const body = document.createElement('div');
+    body.className = 'card-body';
+    body.innerHTML = `<h5 class="card-title">${valueLabels[valueKey]}</h5>`;
+
+    // Find highest count from entries
+    let topEntry = null;
+    if (Array.isArray(entries) && entries.length > 0) {
+      topEntry = entries.reduce((prev, curr) => 
+        curr.count > prev.count ? curr : prev
+      );
+    }
+
+    if (topEntry) {
+      const winner = document.createElement('div');
+      winner.className = 'winner-display';
+      winner.innerHTML = `
+        <div class="winner-name">${topEntry.name}</div>
+        <div class="winner-badge">${topEntry.count} Votes</div>
+      `;
+      body.appendChild(winner);
+    } else {
+      const noData = document.createElement('div');
+      noData.className = 'text-muted fst-italic';
+      noData.textContent = 'Belum ada data';
+      body.appendChild(noData);
+    }
+
+    card.appendChild(body);
+    col.appendChild(card);
+
+    return col;
+  }
+
+  async function renderLeaderboard() {
+    const boards = document.getElementById('boards');
+    boards.innerHTML = `
+      <div class="col-12 text-center text-light mt-4">
+        Memuat data leaderboard...
+      </div>
+    `;
+
+    const data = await fetchLeaderboard();
+    if (!data) return;
+
+    boards.innerHTML = ''; // Clear placeholder
+    Object.keys(valueLabels).forEach((key) => {
+      const cardElement = createLeaderboardCard(key, data[key]);
+      boards.appendChild(cardElement);
+    });
+  }
+
+  // Initial load
+  renderLeaderboard();
+</script>
+
+
+</body>
+</html>

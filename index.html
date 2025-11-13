@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Core Value</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bca-blue: #0b4fa1;
+      --bca-blue-2: #2b6fb5;
+      --bg-gradient: radial-gradient(circle at 20% 20%, #0d66c2 0%, #0b4fa1 25%, #061a3a 80%);
+    }
+
+    body {
+      background: var(--bg-gradient);
+      font-family: 'Poppins', sans-serif;
+      color: #e9f2ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header h1 {
+      background: linear-gradient(90deg, #66b3ff 0%, #b3d9ff 40%, #ffffff 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+
+    header p {
+      color: #a9c4e2;
+      font-weight: 400;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 30px rgba(11, 79, 161, 0.1);
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
+    .card-body {
+      padding: 2rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: #0b4fa1;
+      letter-spacing: 0.2px;
+    }
+
+    .form-select {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      margin: 0;
+      border-radius: 0.6rem;
+      border: 1px solid rgba(11, 79, 161, 0.25);
+      background-color: rgba(255, 255, 255, 0.95);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    select {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select.form-select {
+      border-radius: 0.5rem;
+      transition: box-shadow 0.15s ease-in-out;
+    }
+
+    select.form-select:focus {
+      box-shadow: 0 0 0 0.25rem rgba(11, 79, 161, 0.25);
+      border-color: var(--bca-blue);
+    }
+
+    .btn {
+      border-radius: 0.6rem;
+      font-weight: 600;
+      padding: 0.6rem 1.3rem;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--bca-blue), var(--bca-blue-2));
+      border: none;
+      box-shadow: 0 6px 18px rgba(11, 79, 161, 0.12);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(11, 79, 161, 0.18);
+    }
+
+    .btn-outline-primary {
+      color: var(--bca-blue);
+      border-color: var(--bca-blue);
+      background-color: #fff;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--bca-blue);
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      color: #adb5bd;
+      font-size: 0.9rem;
+      padding: 1.5rem 0;
+    }
+
+    @media (max-width: 576px) {
+      .card-body {
+        padding: 1.25rem;
+      }
+      header h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container py-5 main-content">
+    <div class="w-100" style="max-width: 720px;">
+      <header class="text-center mb-4">
+        <h1 class="fw-bold">Core Value</h1>
+        <p class="mt-2">Pilih satu nama yang merepresentasikan tiap value. Setiap nama hanya boleh dipilih satu kali.</p>
+      </header>
+
+      <div id="alert-placeholder" class="mb-3"></div>
+
+      <div class="card">
+        <div class="card-body">
+          <form id="voteForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">T - Teamwork</label>
+                <select class="form-select candidate-select" data-key="teamwork" required></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">R - Responsible</label>
+                <select class="form-select candidate-select" data-key="responsible" required></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">U - Uncompromised Integrity</label>
+                <select class="form-select candidate-select" data-key="uncompromised_integrity" required></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">S - Service Excellence</label>
+                <select class="form-select candidate-select" data-key="service_excellence" required></select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">T - Trustworthy</label>
+                <select class="form-select candidate-select" data-key="trustworthy" required></select>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex flex-wrap gap-2 justify-content-end">
+              <button id="submitBtn" class="btn btn-primary">Kirim Voting</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Cipta Insan Aktif — All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
