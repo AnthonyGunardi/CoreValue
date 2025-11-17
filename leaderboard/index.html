@@ -124,10 +124,11 @@
       margin-top: 1rem;
       width: 100%;
       text-align: center;
-      min-height: 150px; /* ensures stable card height */
+      height: 200px;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      overflow: hidden; /* prevents overflow if text is too long */
       transition: transform 0.2s ease;
     }
 
@@ -140,8 +141,10 @@
       font-weight: 700;
       color: var(--bca-blue);
       margin-bottom: 0.8rem;
-      word-wrap: break-word; /* handles long names */
+      text-wrap: balance;
+      word-break: break-word; /* handle long name */
       max-width: 90%;
+      line-height: 1.2;
     }
 
     .winner-badge {
@@ -153,6 +156,7 @@
       padding: 0.8rem 1.6rem;
       border-radius: 1.5rem;
       box-shadow: 0 6px 15px rgba(11, 79, 161, 0.3);
+      white-space: nowrap; /* keeps vote count on one line */
     }
 
     @media (min-width: 1200px) {
@@ -164,7 +168,7 @@
         padding: 1rem 2rem;
       }
       .winner-display {
-        min-height: 200px;
+        height: 250px;
       }
     }
 
